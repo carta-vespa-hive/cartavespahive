@@ -1,4 +1,4 @@
-import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useId, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { nextComponentPosition, type EntityId, type Point } from "../lib/blueprint";
 import { warningsForEntity } from "../lib/blueprintValidation";
 import type { BlueprintCanvasProps } from "./blueprintUi";
@@ -41,6 +41,8 @@ export function BlueprintCanvas({
   onMoveComponent,
 }: BlueprintCanvasProps) {
   const svgRef = useRef<SVGSVGElement>(null);
+  const gridId = useId();
+  const arrowId = useId();
   const [dragState, setDragState] = useState<DragState>();
   const componentById = new Map(
     document.truth.components.map((component) => [component.id, component]),
@@ -105,11 +107,11 @@ export function BlueprintCanvas({
       onPointerCancel={() => setDragState(undefined)}
     >
       <defs>
-        <pattern id="blueprint-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+        <pattern id={gridId} width="20" height="20" patternUnits="userSpaceOnUse">
           <path d="M 20 0 L 0 0 0 20" fill="none" className="blueprint-grid-line" />
         </pattern>
         <marker
-          id="blueprint-arrow"
+          id={arrowId}
           viewBox="0 0 10 10"
           refX="9"
           refY="5"
@@ -120,7 +122,7 @@ export function BlueprintCanvas({
           <path d="M 0 0 L 10 5 L 0 10 z" className="blueprint-arrow" />
         </marker>
       </defs>
-      <rect width={VIEWBOX_WIDTH} height={VIEWBOX_HEIGHT} fill="url(#blueprint-grid)" />
+      <rect width={VIEWBOX_WIDTH} height={VIEWBOX_HEIGHT} fill={`url(#${gridId})`} />
 
       <g className="blueprint-relationships" aria-label="System connections">
         {document.truth.relationships.map((relationship, index) => {
@@ -161,7 +163,7 @@ export function BlueprintCanvas({
                   : "blueprint-relationship"
               }
             >
-              <line x1={x1} y1={y1} x2={x2} y2={y2} markerEnd="url(#blueprint-arrow)" />
+              <line x1={x1} y1={y1} x2={x2} y2={y2} markerEnd={`url(#${arrowId})`} />
               <text x={(x1 + x2) / 2} y={(y1 + y2) / 2 - 10} textAnchor="middle">
                 {relationship.label || "Missing relationship label"}
               </text>

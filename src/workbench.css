@@ -1,0 +1,71 @@
+/* Blueprint workbench */
+.blueprint-editor { display: grid; grid-template-columns: minmax(300px,.72fr) minmax(0,1.28fr); background: var(--paper); }
+.blueprint-inspector { border-right: 1px solid var(--ink); background: var(--paper-bright); }
+.inspector-section { padding: 22px; border-bottom: 1px solid var(--line); }
+.inspector-section h3, .blueprint-stage h2, .validation-summary h3 { margin: 0; }
+.inspector-section h3, .validation-summary h3 { font-size: 16px; }
+.section-kicker { margin-bottom: 16px; color: var(--violet); }
+.warning-meta, .warning-count, .entity-fieldset legend, .evidence-links legend { font: 500 12px/1 "DM Mono", monospace; letter-spacing: .07em; text-transform: uppercase; }
+.blueprint-inspector label { display: grid; gap: 7px; margin-top: 16px; }
+.blueprint-inspector label > span { font-size: 14px; font-weight: 600; }
+.blueprint-inspector input:not([type="checkbox"]), .blueprint-inspector textarea, .blueprint-inspector select { width: 100%; min-height: 44px; padding: 10px 11px; border: 1px solid #97968d; border-radius: 0; color: var(--ink); background: var(--paper); }
+.blueprint-inspector textarea { min-height: 82px; resize: vertical; }
+.blueprint-inspector input:focus, .blueprint-inspector textarea:focus, .blueprint-inspector select:focus, .blueprint-editor button:focus-visible, .blueprint-node:focus-visible { outline: none; box-shadow: 3px 3px 0 var(--violet); }
+.blueprint-editor button { min-height: 40px; padding: 8px 12px; border: 1px solid var(--ink); border-radius: 0; color: var(--ink); background: var(--paper-bright); cursor: pointer; font-size: 14px; font-weight: 650; }
+.blueprint-editor button:hover { color: white; background: var(--violet); }
+.blueprint-editor .primary-button, .blueprint-editor .export-button { color: white; background: var(--violet); }
+.blueprint-editor .primary-button { width: 100%; margin-top: 18px; }
+.component-list { background: #fff0df; }
+.chip-list, .position-controls, .confirmation-row, .section-title-row, .blueprint-stage-heading, .validation-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.chip-list { margin-top: 12px; }
+.blueprint-editor .chip { min-height: 34px; padding: 6px 9px; font: 500 12px/1.3 "DM Mono", monospace; text-align: left; }
+.blueprint-editor .chip.is-selected { color: white; border-color: var(--violet); background: var(--violet); }
+.position-controls { margin-top: 16px; }
+.position-controls button { flex: 1 1 calc(50% - 8px); }
+.entity-warnings { display: grid; gap: 5px; margin-top: 14px; padding: 10px; border-left: 4px solid var(--coral); background: #f7dcd5; font: 500 12px/1.4 "DM Mono", monospace; }
+.blueprint-editor .text-button { margin-top: 14px; border-color: transparent; text-decoration: underline; }
+.blueprint-editor .danger-text, .blueprint-editor .danger-button { color: #b63225; }
+.progressive-details { border-bottom: 1px solid var(--ink); }
+.progressive-details > summary { min-height: 52px; display: flex; align-items: center; padding: 14px 22px; cursor: pointer; font-weight: 650; }
+.progressive-details[open] > summary { border-bottom: 1px solid var(--ink); background: var(--acid); }
+.section-title-row, .blueprint-stage-heading, .validation-heading { justify-content: space-between; }
+.entity-fieldset, .evidence-links { min-width: 0; margin: 18px 0 0; padding: 14px; border: 1px solid #97968d; }
+.evidence-links label { grid-template-columns: 20px 1fr; align-items: start; }
+.evidence-links input { width: 18px; height: 18px; margin: 0; accent-color: var(--violet); }
+.blueprint-stage { min-width: 0; background: var(--paper); }
+.blueprint-stage-heading { min-height: 92px; padding: 20px 22px; border-bottom: 1px solid var(--ink); }
+.blueprint-stage-heading .section-kicker { margin-bottom: 7px; }
+.blueprint-stage-heading h2 { font-size: clamp(24px,3vw,38px); letter-spacing: -.04em; }
+.blueprint-scroll-frame { overflow: auto; border-bottom: 1px solid var(--ink); }
+.blueprint-canvas { display: block; width: 100%; aspect-ratio: 8/5; min-width: 610px; color: var(--ink); background: var(--paper); touch-action: none; }
+.blueprint-grid-line { stroke: var(--line); stroke-width: .8; }
+.blueprint-node { cursor: grab; }
+.blueprint-node rect { fill: var(--paper-bright); stroke: var(--ink); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.blueprint-node.is-selected rect { fill: #fff0df; stroke: var(--violet); stroke-width: 4; }
+.blueprint-node.has-warning rect { stroke: var(--coral); }
+.blueprint-node text { fill: var(--ink); pointer-events: none; }
+.blueprint-node-name { font-size: 17px; font-weight: 650; }
+.blueprint-node-label { fill: var(--muted) !important; font-size: 14px; }
+.blueprint-node-warning { fill: var(--coral) !important; font: 500 8px/1 "DM Mono", monospace; }
+.blueprint-relationship line { stroke: var(--ink); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.blueprint-arrow { fill: var(--ink); }
+.blueprint-dangling { fill: none; stroke: var(--coral); stroke-dasharray: 7 6; stroke-width: 2; }
+.blueprint-dangling-label { fill: var(--coral); font: 500 12px/1 "DM Mono", monospace; }
+.validation-summary { padding: 22px; }
+.warning-list { display: grid; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.warning-list button { width: 100%; display: flex; justify-content: space-between; text-align: left; }
+
+.blueprint-editor { overflow-wrap: anywhere; text-align: left; }
+.blueprint-inspector, .inspector-section, .blueprint-inspector label { min-width: 0; }
+.blueprint-stage-heading h2 { font-weight: 550; }
+.section-kicker { font: .82rem "DM Mono", monospace; text-transform: uppercase; }
+.blueprint-inspector select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),linear-gradient(135deg, currentColor 50%, transparent 50%) !important; background-size: 6px 6px, 6px 6px !important; background-repeat: no-repeat !important; background-position: right 18px center, right 12px center !important; padding-right: 32px; }
+@media (max-width:1080px) {
+  .blueprint-editor { grid-template-columns: minmax(0,1fr); }
+  .blueprint-inspector { border-right: 0; border-bottom: 1px solid var(--ink); }
+}
+@media (max-width: 580px) {
+  .inspector-section, .validation-summary, .blueprint-stage-heading { padding: 14px; }
+  .blueprint-canvas { min-width: 0; }
+  .blueprint-editor .chip { font-size: .85rem; }
+}

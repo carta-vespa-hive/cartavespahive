@@ -1,5 +1,5 @@
 import { useMemo, useReducer, useState } from "react";
-import { blueprintReducer, createBlueprintDocument, createEntityId, type EntityId } from "../lib/blueprint";
+import { blueprintReducer, createBlueprintDocument, createEntityId, type BlueprintDocument, type EntityId } from "../lib/blueprint";
 import { downloadBlueprint, type BlueprintDownloadEnvironment } from "../lib/blueprintExport";
 import { validateBlueprint, type ValidationWarning } from "../lib/blueprintValidation";
 import { BlueprintCanvas } from "./BlueprintCanvas";
@@ -8,13 +8,14 @@ import { ValidationSummary } from "./ValidationSummary";
 
 interface BlueprintEditorProps {
   downloadEnvironment?: BlueprintDownloadEnvironment;
+  initialDocument?: BlueprintDocument;
 }
 
-export function BlueprintEditor({ downloadEnvironment }: BlueprintEditorProps) {
+export function BlueprintEditor({ downloadEnvironment, initialDocument }: BlueprintEditorProps) {
   const [document, dispatch] = useReducer(
     blueprintReducer,
     undefined,
-    () => createBlueprintDocument(createEntityId("system")),
+    () => initialDocument ?? createBlueprintDocument(createEntityId("system")),
   );
   const [selectedComponentId, setSelectedComponentId] = useState<EntityId>();
   const [focusedWarning, setFocusedWarning] = useState<ValidationWarning>();
