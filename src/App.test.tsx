@@ -14,7 +14,7 @@ HTMLDialogElement.prototype.close ??= function () {
 describe("Carta Vespa Hive", () => {
   it("connects the studio's work, services, and project inquiries", () => {
     render(<App />);
-    expect(screen.getByRole("heading", { name: /Difficult ideas/ })).toBeVisible();
+    expect(screen.getByRole("heading", { level: 1, name: "Cross-pollination" })).toBeVisible();
     expect(screen.getByRole("link", { name: "Explore work" })).toHaveAttribute("href", "#work");
     expect(screen.getByText("Diagrams & visual systems")).toBeVisible();
     expect(screen.getByText("Characters & artifacts")).toBeVisible();

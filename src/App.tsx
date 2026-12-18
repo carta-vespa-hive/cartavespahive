@@ -64,16 +64,25 @@ function Hero() {
     <section className="hero wrap" aria-labelledby="headline">
       <div className="hero-copy">
         <p className="tag mono">Independent design studio</p>
-        <h1 id="headline">
-          Difficult ideas,
-          <br />
-          <em>
-            made visible<span>.</span>
-          </em>
+        <h1 id="headline" aria-label="Cross-pollination">
+          Cross<span className="pollen">
+            -
+            <svg aria-hidden="true" viewBox="0 0 126 46">
+              <circle cx="10" cy="25" r="5" />
+              <circle cx="27" cy="17" r="3" />
+              <circle cx="37" cy="31" r="4" />
+              <circle cx="54" cy="23" r="2.3" />
+              <circle cx="61" cy="38" r="1.7" />
+              <circle cx="73" cy="13" r="3.4" />
+              <circle cx="92" cy="18" r="1.5" />
+              <circle cx="108" cy="5" r="2.2" />
+            </svg>
+          </span>
+          <wbr />pollination
         </h1>
         <p className="lead">
-          I’m Connor Impey. I turn rough ideas into detailed diagrams, visual identities and interactive
-          websites at Carta Vespa Hive.
+          A paper nest becomes a coat. A wasp becomes an interactive diagram. I’m Connor Impey,
+          the designer and developer behind Carta Vespa Hive.
         </p>
         <div className="hero-actions">
           <a className="pill bright" href="#work">
